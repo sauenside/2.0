@@ -1,0 +1,16 @@
+model Review {
+  id           String       @id
+  name         String
+  phone_number String
+  type         ReviewType
+  message      String
+  rating       Int?
+  status       ReviewStatus @default(PENDING)
+  created_at   DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime     @updatedAt @db.Timestamptz(6)
+
+  @@index([phone_number])
+  @@index([status])
+  @@index([type])
+  @@map("review")
+}

@@ -1,0 +1,4 @@
+enum PromotionType {
+  PERCENTAGE
+  FIXED
+}

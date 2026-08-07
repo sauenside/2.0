@@ -1,0 +1,31 @@
+model ProductAttributeValue {
+  id           String             @id
+  product_id   String
+  attribute_id String
+  value_type   AttributeValueType
+  option_id    String?
+  number_value Decimal?           @db.Decimal(20, 6)
+
+  product   Product          @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  attribute Attribute        @relation(fields: [attribute_id, value_type], references: [id, value_type], onDelete: Restrict, onUpdate: Restrict)
+  option    AttributeOption? @relation(fields: [option_id, attribute_id], references: [id, attribute_id], onDelete: Restrict, onUpdate: Restrict)
+
+  translations ProductAttributeValueTranslation[]
+
+  @@unique([product_id, attribute_id])
+  @@index([attribute_id])
+  @@index([option_id])
+  @@map("product_attribute_value")
+}
+
+model ProductAttributeValueTranslation {
+  id       String   @id
+  value_id String
+  language Language
+  text     String
+
+  value ProductAttributeValue @relation(fields: [value_id], references: [id], onDelete: Cascade)
+
+  @@unique([value_id, language])
+  @@map("product_attribute_value_translation")
+}

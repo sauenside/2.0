@@ -1,0 +1,14 @@
+model ProductAttribute {
+  id           String        @id
+  product_id   String
+  attribute_id String
+  role         AttributeRole
+  sort_number  Int           @default(0)
+
+  product   Product   @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  attribute Attribute @relation(fields: [attribute_id], references: [id])
+
+  @@unique([product_id, attribute_id])
+  @@index([attribute_id])
+  @@map("product_attribute")
+}

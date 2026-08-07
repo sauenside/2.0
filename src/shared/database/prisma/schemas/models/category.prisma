@@ -1,0 +1,33 @@
+model Category {
+  id          String    @id
+  parent_id   String?
+  status      Status    @default(ACTIVE)
+  media_type  MediaType @default(EMOJI)
+  picture     String?
+  emoji       String?
+  sort_number Int       @default(0)
+  created_at  DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime  @updatedAt @db.Timestamptz(6)
+
+  parent   Category?  @relation("category_tree", fields: [parent_id], references: [id], onDelete: Restrict)
+  children Category[] @relation("category_tree")
+
+  translations        CategoryTranslation[]
+  category_attributes CategoryAttribute[]
+  products            Product[]
+
+  @@index([parent_id])
+  @@map("category")
+}
+
+model CategoryTranslation {
+  id          String   @id
+  category_id String
+  language    Language
+  name        String
+
+  category Category @relation(fields: [category_id], references: [id], onDelete: Cascade)
+
+  @@unique([category_id, language])
+  @@map("category_translation")
+}

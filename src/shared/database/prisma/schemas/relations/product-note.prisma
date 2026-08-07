@@ -1,0 +1,12 @@
+model ProductNote {
+  product_id  String
+  note_id     String
+  sort_number Int    @default(0)
+
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  note    Note    @relation(fields: [note_id], references: [id], onDelete: Cascade)
+
+  @@id([product_id, note_id])
+  @@index([note_id])
+  @@map("product_note")
+}

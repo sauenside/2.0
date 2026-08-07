@@ -1,0 +1,35 @@
+model Branch {
+  id                   String             @id
+  logo                 String?
+  banner               String[]
+  phones               String[]
+  emails               String[]
+  social_networks      Json?
+  schedule             Json?
+  service_charge_type  ServiceChargeType?
+  service_charge_value Decimal?           @db.Decimal(12, 2)
+  status               Status             @default(ACTIVE)
+  sort_number          Int                @default(0)
+  created_at           DateTime           @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime           @updatedAt @db.Timestamptz(6)
+
+  translations        BranchTranslation[]
+  default_in_settings Settings[]
+
+  @@index([status])
+  @@map("branch")
+}
+
+model BranchTranslation {
+  id          String   @id
+  branch_id   String
+  language    Language
+  name        String
+  description String?
+  address     String
+
+  branch Branch @relation(fields: [branch_id], references: [id], onDelete: Cascade)
+
+  @@unique([branch_id, language])
+  @@map("branch_translation")
+}

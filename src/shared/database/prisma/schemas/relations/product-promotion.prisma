@@ -1,0 +1,11 @@
+model ProductPromotion {
+  product_id   String
+  promotion_id String
+
+  product   Product   @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  promotion Promotion @relation(fields: [promotion_id], references: [id], onDelete: Cascade)
+
+  @@id([product_id, promotion_id])
+  @@index([promotion_id])
+  @@map("product_promotion")
+}

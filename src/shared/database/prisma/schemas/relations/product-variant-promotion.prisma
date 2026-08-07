@@ -1,0 +1,11 @@
+model ProductVariantPromotion {
+  variant_id   String
+  promotion_id String
+
+  variant   ProductVariant @relation(fields: [variant_id], references: [id], onDelete: Cascade)
+  promotion Promotion      @relation(fields: [promotion_id], references: [id], onDelete: Cascade)
+
+  @@id([variant_id, promotion_id])
+  @@index([promotion_id])
+  @@map("product_variant_promotion")
+}

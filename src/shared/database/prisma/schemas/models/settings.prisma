@@ -1,0 +1,13 @@
+model Settings {
+  id                     String   @id @default("singleton")
+  default_language       Language @default(RU)
+  default_branch_id      String?
+  reviews_enabled        Boolean  @default(true)
+  review_limit_per_phone Int      @default(1)
+  created_at             DateTime @default(now()) @db.Timestamptz(6)
+  updated_at             DateTime @updatedAt @db.Timestamptz(6)
+
+  default_branch Branch? @relation(fields: [default_branch_id], references: [id], onDelete: SetNull)
+
+  @@map("settings")
+}

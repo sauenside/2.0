@@ -1,0 +1,5 @@
+enum Language {
+  RU
+  KZ
+  EN
+}

@@ -1,0 +1,29 @@
+model Attribute {
+  id         String             @id
+  value_type AttributeValueType
+  status     Status             @default(ACTIVE)
+  created_at DateTime           @default(now()) @db.Timestamptz(6)
+  updated_at DateTime           @updatedAt @db.Timestamptz(6)
+
+  translations                     AttributeTranslation[]
+  options                          AttributeOption[]
+  category_attributes              CategoryAttribute[]
+  product_attributes               ProductAttribute[]
+  product_attribute_values         ProductAttributeValue[]
+  product_variant_attribute_values ProductVariantAttributeValue[]
+
+  @@unique([id, value_type])
+  @@map("attribute")
+}
+
+model AttributeTranslation {
+  id           String   @id
+  attribute_id String
+  language     Language
+  name         String
+
+  attribute Attribute @relation(fields: [attribute_id], references: [id], onDelete: Cascade)
+
+  @@unique([attribute_id, language])
+  @@map("attribute_translation")
+}

@@ -1,0 +1,29 @@
+model Modifier {
+  id          String   @id
+  // Обязательность выводится из minimum > 0 — отдельного флага нет,
+  // чтобы он не разошёлся с границами выбора.
+  minimum     Int      @default(0)
+  maximum     Int
+  status      Status   @default(ACTIVE)
+  sort_number Int      @default(0)
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @updatedAt @db.Timestamptz(6)
+
+  translations      ModifierTranslation[]
+  options           ModifierOption[]
+  product_modifiers ProductModifier[]
+
+  @@map("modifier")
+}
+
+model ModifierTranslation {
+  id          String   @id
+  modifier_id String
+  language    Language
+  name        String
+
+  modifier Modifier @relation(fields: [modifier_id], references: [id], onDelete: Cascade)
+
+  @@unique([modifier_id, language])
+  @@map("modifier_translation")
+}

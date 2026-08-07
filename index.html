@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Добавить товар — макет</title>
+    <style>
+      :root {
+        --bg: #f1f1f1;
+        --card: #ffffff;
+        --text: #1a1a1a;
+        --subdued: #616161;
+        --border: #e3e3e3;
+        --input-border: #898f94;
+        --interactive: #005bd3;
+        --primary: #1a1a1a;
+        --primary-hover: #303030;
+        --danger: #c7331c;
+        --shadow-card:
+          0 1px 3px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.05);
+        --radius-card: 12px;
+        --radius-ctrl: 8px;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.4;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .back-btn {
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-ctrl);
+        background: var(--card);
+        cursor: pointer;
+        color: var(--text);
+      }
+      .back-btn:hover {
+        background: #f7f7f7;
+      }
+      .topbar h1 {
+        font-size: 18px;
+        font-weight: 650;
+        margin: 0;
+      }
+      .topbar .spacer {
+        flex: 1;
+      }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        font: inherit;
+        font-weight: 600;
+        font-size: 13px;
+        border-radius: var(--radius-ctrl);
+        padding: 8px 14px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #f6f6f6;
+        box-shadow:
+          inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+          0 1px 0 rgba(0, 0, 0, 0.05);
+      }
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+      .btn-secondary {
+        background: var(--card);
+        color: var(--text);
+        border-color: var(--input-border);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+      }
+      .btn-secondary:hover {
+        background: #f7f7f7;
+      }
+      .btn-plain {
+        background: transparent;
+        color: var(--interactive);
+        padding: 6px 8px;
+        font-weight: 600;
+      }
+      .btn-plain:hover {
+        background: rgba(0, 91, 211, 0.08);
+      }
+      .btn-plain:disabled {
+        color: #babfc3;
+        cursor: not-allowed;
+        background: transparent;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      /* ---------- layout ---------- */
+      .page {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 20px;
+        align-items: start;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      @media (max-width: 860px) {
+        .page {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- card ---------- */
+      .card {
+        background: var(--card);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+        padding: 16px;
+      }
+      .card h2 {
+        font-size: 14px;
+        font-weight: 650;
+        margin: 0 0 12px;
+      }
+      .card .card-sub {
+        font-size: 13px;
+        color: var(--subdued);
+        margin: -6px 0 12px;
+      }
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 16px -16px;
+      }
+
+      /* ---------- fields ---------- */
+      .field {
+        margin-bottom: 12px;
+      }
+      .field:last-child {
+        margin-bottom: 0;
+      }
+      .field > label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 4px;
+        color: var(--text);
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--subdued);
+        margin-top: 4px;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="time"],
+      textarea,
+      select {
+        width: 100%;
+        font: inherit;
+        font-size: 14px;
+        color: var(--text);
+        background: var(--card);
+        border: 1px solid var(--input-border);
+        border-radius: var(--radius-ctrl);
+        padding: 8px 12px;
+        outline: none;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 90px;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--interactive);
+        box-shadow: 0 0 0 2px rgba(0, 91, 211, 0.25);
+      }
+      .input-prefix {
+        display: flex;
+        align-items: stretch;
+        border: 1px solid var(--input-border);
+        border-radius: var(--radius-ctrl);
+        overflow: hidden;
+      }
+      .input-prefix:focus-within {
+        border-color: var(--interactive);
+        box-shadow: 0 0 0 2px rgba(0, 91, 211, 0.25);
+      }
+      .input-prefix span {
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        background: #f7f7f7;
+        color: var(--subdued);
+        border-right: 1px solid var(--border);
+        font-size: 14px;
+      }
+      .input-prefix input {
+        border: none;
+        border-radius: 0;
+      }
+      .input-prefix input:focus {
+        box-shadow: none;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+      }
+      .row > * {
+        flex: 1;
+      }
+
+      /* ---------- language tabs ---------- */
+      .lang-tabs {
+        display: inline-flex;
+        background: #f1f1f1;
+        border-radius: var(--radius-ctrl);
+        padding: 3px;
+        gap: 2px;
+        margin-bottom: 12px;
+      }
+      .lang-tab {
+        border: none;
+        background: transparent;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--subdued);
+        padding: 4px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .lang-tab.active {
+        background: var(--card);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+      }
+
+      /* ---------- media (emoji) ---------- */
+      .emoji-box {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        border: 1px dashed var(--input-border);
+        border-radius: var(--radius-ctrl);
+        padding: 16px;
+      }
+      .emoji-preview {
+        width: 72px;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 44px;
+        background: #f7f7f7;
+        border-radius: var(--radius-ctrl);
+        flex: none;
+      }
+      .emoji-box .grow {
+        flex: 1;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 20px;
+        background: #e3f1df;
+        color: #0c5132;
+      }
+      .badge.gray {
+        background: #ebebeb;
+        color: #616161;
+      }
+
+      /* ---------- options / axes ---------- */
+      .option-block {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-ctrl);
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      .option-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .option-head .grip {
+        color: #babfc3;
+        cursor: grab;
+        flex: none;
+      }
+      .option-head select {
+        flex: 1;
+      }
+      .icon-btn {
+        width: 30px;
+        height: 30px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        background: var(--card);
+        border-radius: var(--radius-ctrl);
+        cursor: pointer;
+        color: var(--subdued);
+      }
+      .icon-btn:hover {
+        background: #f7f7f7;
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        font: inherit;
+        font-size: 13px;
+        padding: 5px 12px;
+        border-radius: 20px;
+        border: 1px solid var(--input-border);
+        background: var(--card);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+      .chips-label {
+        font-size: 12px;
+        color: var(--subdued);
+        margin-bottom: 6px;
+      }
+
+      /* ---------- variant preview table ---------- */
+      table.variants {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      table.variants th {
+        text-align: left;
+        font-weight: 600;
+        font-size: 12px;
+        color: var(--subdued);
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      table.variants td {
+        padding: 10px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      table.variants tr:last-child td {
+        border-bottom: none;
+      }
+      .variant-name {
+        font-weight: 500;
+      }
+      .variant-emoji {
+        margin-right: 8px;
+      }
+      .empty-note {
+        color: var(--subdued);
+        font-size: 13px;
+        padding: 16px;
+        text-align: center;
+        border: 1px dashed var(--border);
+        border-radius: var(--radius-ctrl);
+      }
+
+      /* ---------- sidebar select cards ---------- */
+      .status-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 6px;
+      }
+
+      /* ---------- json preview ---------- */
+      .json-card {
+        grid-column: 1 / -1;
+      }
+      .json-tabs {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .json-tab {
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: var(--radius-ctrl);
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--subdued);
+        cursor: pointer;
+      }
+      .json-tab.active {
+        background: #1a1a1a;
+        color: #f6f6f6;
+        border-color: #1a1a1a;
+      }
+      .json-meta {
+        font-size: 12px;
+        color: var(--subdued);
+        margin-bottom: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      pre.json {
+        margin: 0;
+        background: #1e1e1e;
+        color: #e6e6e6;
+        border-radius: var(--radius-ctrl);
+        padding: 16px;
+        overflow-x: auto;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+      .json-str {
+        color: #9cdcfe;
+      }
+      .json-key {
+        color: #ce9178;
+      }
+      .json-num {
+        color: #b5cea8;
+      }
+      .json-bool {
+        color: #569cd6;
+      }
+      .json-null {
+        color: #808080;
+      }
+
+      /* ---------- toast ---------- */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #1a1a1a;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: var(--radius-ctrl);
+        font-size: 13px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.25s ease;
+        z-index: 50;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .mock-note {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: var(--subdued);
+        background: #fff8e1;
+        border: 1px solid #ffe8a3;
+        border-radius: var(--radius-ctrl);
+        padding: 10px 14px;
+      }
+      a {
+        color: var(--interactive);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== top bar ===================== -->
+    <div class="topbar">
+      <div class="topbar-inner">
+        <button class="back-btn" title="Назад" aria-label="Назад">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+            <path
+              d="M12.5 15a.75.75 0 0 1-.53-.22l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 1 1 1.06 1.06L9.31 10l3.72 3.72A.75.75 0 0 1 12.5 15Z"
+            />
+          </svg>
+        </button>
+        <h1>Добавить товар</h1>
+        <div class="spacer"></div>
+        <button class="btn btn-secondary" id="btn-discard">Отменить</button>
+        <button class="btn btn-primary" id="btn-save">Сохранить</button>
+      </div>
+    </div>
+
+    <!-- ===================== page ===================== -->
+    <div class="page">
+      <div class="mock-note">
+        Это <b>макет</b> экрана создания товара. Данные никуда не отправляются —
+        внизу собирается точное тело запросов
+        <code>POST /secret/products</code> и
+        <code>POST /secret/products/{id}/variants/generate</code>. Категории и
+        атрибуты здесь демонстрационные (в бою приходят из
+        <code>GET /secret/categories</code> и
+        <code>GET /secret/attributes</code>).
+      </div>
+
+      <!-- ---------- LEFT COLUMN ---------- -->
+      <div class="col">
+        <!-- title / description -->
+        <div class="card">
+          <div class="lang-tabs" id="lang-tabs"></div>
+          <div class="field">
+            <label for="f-name">Название</label>
+            <input
+              type="text"
+              id="f-name"
+              placeholder="Футболка оверсайз"
+              maxlength="200"
+            />
+            <div class="hint">
+              до 200 символов · перевод для языка <b id="lang-hint">RU</b>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-desc">Описание</label>
+            <textarea
+              id="f-desc"
+              placeholder="Опишите товар…"
+              maxlength="4000"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- media -->
+        <div class="card">
+          <h2>Медиа</h2>
+          <div class="emoji-box">
+            <div class="emoji-preview" id="emoji-preview">👕</div>
+            <div class="grow">
+              <div class="field" style="margin-bottom: 6px">
+                <label for="f-emoji">Эмодзи</label>
+                <input type="text" id="f-emoji" value="👕" maxlength="8" />
+              </div>
+              <span class="badge">media_type: EMOJI</span>
+              <span class="badge gray">PICTURE — позже</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- descriptive attribute: general (PRODUCT) or per-variant (VARIANT) -->
+        <div class="card">
+          <h2>Характеристики</h2>
+          <div class="card-sub">
+            Описательный атрибут «Состав» (TEXT). Выберите, где он живёт.
+          </div>
+          <div class="field">
+            <label>Уровень атрибута «Состав»</label>
+            <div class="lang-tabs" id="material-scope" style="margin-bottom: 0">
+              <button
+                type="button"
+                class="lang-tab active"
+                data-scope="PRODUCT"
+              >
+                Общая (у товара)
+              </button>
+              <button type="button" class="lang-tab" data-scope="VARIANT">
+                У каждого варианта
+              </button>
+            </div>
+          </div>
+          <div id="material-product-field">
+            <div class="field">
+              <label for="f-material">Состав</label>
+              <input
+                type="text"
+                id="f-material"
+                placeholder="100% хлопок"
+                maxlength="500"
+              />
+              <div class="hint">
+                одно значение на весь товар · перевод для языка
+                <b class="lang-hint">RU</b>
+              </div>
+            </div>
+          </div>
+          <div id="material-variant-note" class="hint" style="display: none">
+            «Состав» задаётся у каждого варианта — в таблице «Варианты» ниже. В
+            <code>POST /products</code> уходит состав базового варианта;
+            остальным — <code>PATCH /variants/:id</code> после генерации.
+          </div>
+        </div>
+
+        <!-- pricing -->
+        <div class="card">
+          <h2>Ценообразование</h2>
+          <div class="card-sub">
+            Базовая цена. Она уходит в базовый вариант и служит ценой генерации.
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="f-price">Цена</label>
+              <div class="input-prefix">
+                <span>₸</span>
+                <input
+                  type="number"
+                  id="f-price"
+                  placeholder="9990"
+                  min="0"
+                  step="0.01"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-wait">Ожидание, мин</label>
+              <input
+                type="number"
+                id="f-wait"
+                placeholder="—"
+                min="0"
+                step="1"
+              />
+              <div class="hint">необязательно</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- variants -->
+        <div class="card">
+          <h2>Варианты</h2>
+          <div class="card-sub">
+            Параметры — это оси (role=AXIS): цвет, размер. Отметьте опции и
+            нажмите «Сгенерировать» — система создаст декартово произведение,
+            пропуская существующие комбинации.
+          </div>
+
+          <div id="options-list"></div>
+          <button class="btn btn-plain" id="btn-add-option">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M10 4a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 10 4Z"
+              />
+            </svg>
+            Добавить параметр
+          </button>
+
+          <div class="divider"></div>
+
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              margin-bottom: 12px;
+              gap: 12px;
+              flex-wrap: wrap;
+            "
+          >
+            <div style="font-weight: 600">
+              Будет создано вариантов: <span id="variant-count">0</span>
+            </div>
+            <button class="btn btn-secondary" id="btn-generate">
+              Сгенерировать варианты
+            </button>
+          </div>
+          <div id="variants-preview"></div>
+        </div>
+      </div>
+
+      <!-- ---------- RIGHT SIDEBAR ---------- -->
+      <div class="col">
+        <div class="card">
+          <h2>Статус</h2>
+          <div class="field">
+            <select id="f-status">
+              <option value="ACTIVE">Активен</option>
+              <option value="UNAVAILABLE">Недоступен</option>
+              <option value="INACTIVE">Скрыт</option>
+            </select>
+            <div class="hint">
+              ACTIVE — виден и доступен · UNAVAILABLE — виден, но нельзя
+              заказать · INACTIVE — скрыт
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Категория</h2>
+          <div class="field">
+            <select id="f-category"></select>
+            <div class="hint">оси наследуются из атрибутов категории</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Доступность по времени</h2>
+          <label
+            style="
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              font-size: 13px;
+              margin-bottom: 10px;
+              cursor: pointer;
+            "
+          >
+            <input type="checkbox" id="f-time-limited" style="width: auto" />
+            Ограничить время показа
+          </label>
+          <div class="row" id="time-row" style="display: none">
+            <div class="field">
+              <label for="f-from">С</label>
+              <input type="time" id="f-from" />
+            </div>
+            <div class="field">
+              <label for="f-to">До</label>
+              <input type="time" id="f-to" />
+            </div>
+          </div>
+          <div class="hint">
+            хранится как минуты от полуночи; «с» &gt; «до» — ночной интервал
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- JSON preview ---------- -->
+      <div class="card json-card">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+          "
+        >
+          <h2 style="margin: 0">Предпросмотр запроса</h2>
+          <button class="btn btn-secondary" id="btn-copy">
+            Скопировать JSON
+          </button>
+        </div>
+        <div class="json-tabs">
+          <button class="json-tab active" data-json="create">
+            POST /secret/products
+          </button>
+          <button class="json-tab" data-json="generate">
+            POST /secret/products/{id}/variants/generate
+          </button>
+        </div>
+        <div class="json-meta" id="json-meta"></div>
+        <pre class="json" id="json-out"></pre>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      "use strict";
+
+      // ---------------- демо-каталог (в бою — из API) ----------------
+      const LANGS = ["RU", "KZ", "EN"];
+
+      const categories = [
+        {
+          id: "cat_tshirt",
+          name: { RU: "Футболки", KZ: "Футболкалар", EN: "T-shirts" },
+        },
+        { id: "cat_hoodie", name: { RU: "Худи", KZ: "Худи", EN: "Hoodies" } },
+      ];
+
+      // атрибуты-оси (value_type OPTION, role AXIS)
+      const axis_attributes = [
+        {
+          id: "attr_color",
+          name: { RU: "Цвет", KZ: "Түс", EN: "Color" },
+          options: [
+            {
+              id: "opt_black",
+              name: { RU: "Чёрный", KZ: "Қара", EN: "Black" },
+            },
+            { id: "opt_white", name: { RU: "Белый", KZ: "Ақ", EN: "White" } },
+            { id: "opt_red", name: { RU: "Красный", KZ: "Қызыл", EN: "Red" } },
+          ],
+        },
+        {
+          id: "attr_size",
+          name: { RU: "Размер", KZ: "Өлшем", EN: "Size" },
+          options: [
+            { id: "opt_s", name: { RU: "S", KZ: "S", EN: "S" } },
+            { id: "opt_m", name: { RU: "M", KZ: "M", EN: "M" } },
+            { id: "opt_l", name: { RU: "L", KZ: "L", EN: "L" } },
+          ],
+        },
+      ];
+
+      // описательный атрибут (value_type TEXT, role PRODUCT)
+      const material_attribute = {
+        id: "attr_material",
+        name: { RU: "Состав", KZ: "Құрамы", EN: "Material" },
+      };
+
+      // ---------------- состояние ----------------
+      const state = {
+        lang: "RU",
+        category_id: "cat_tshirt",
+        status: "ACTIVE",
+        emoji: "👕",
+        price: "",
+        wait: "",
+        time_limited: false,
+        from: "",
+        to: "",
+        translations: {
+          RU: { name: "", description: "" },
+          KZ: { name: "", description: "" },
+          EN: { name: "", description: "" },
+        },
+        material: { RU: "", KZ: "", EN: "" },
+        material_scope: "PRODUCT", // PRODUCT (общая) | VARIANT (у каждого SKU)
+        variant_material: { base: { RU: "", KZ: "", EN: "" } }, // состав по вариантам, ключ = base | сигнатура комбинации
+        // выбранные оси: [{ attribute_id, option_ids: [] }]
+        options: [{ attribute_id: "attr_color", option_ids: [] }],
+        generated: [], // превью комбинаций после генерации
+        active_json: "create",
+      };
+
+      // ---------------- helpers ----------------
+      const $ = (id) => document.getElementById(id);
+      const attr_by_id = (id) => axis_attributes.find((a) => a.id === id);
+      const name_of = (obj) => obj.name[state.lang] || obj.name.RU;
+
+      function time_to_minutes(value) {
+        if (!value) return null;
+        const [h, m] = value.split(":").map(Number);
+        return h * 60 + m;
+      }
+
+      function cartesian(lists) {
+        return lists.reduce(
+          (acc, list) => {
+            const next = [];
+            for (const combo of acc)
+              for (const item of list) next.push([...combo, item]);
+            return next;
+          },
+          [[]],
+        );
+      }
+
+      function combo_label(combo) {
+        return combo
+          .map((v) => {
+            const attr = attr_by_id(v.attribute_id);
+            const opt = attr.options.find((o) => o.id === v.option_id);
+            return name_of(opt);
+          })
+          .join(" · ");
+      }
+
+      // ключ комбинации, устойчивый к порядку осей — для хранения состава по SKU
+      function combo_key(combo) {
+        return combo
+          .map((v) => v.attribute_id + ":" + v.option_id)
+          .sort()
+          .join("|");
+      }
+
+      // {RU,KZ,EN} -> [{language,text}] только для непустых языков
+      function material_translations(obj) {
+        return LANGS.filter((l) => obj[l].trim() !== "").map((l) => ({
+          language: l,
+          text: obj[l].trim(),
+        }));
+      }
+
+      // ---------------- рендер: языковые вкладки ----------------
+      function render_lang_tabs() {
+        const host = $("lang-tabs");
+        host.innerHTML = "";
+        for (const lang of LANGS) {
+          const btn = document.createElement("button");
+          btn.className = "lang-tab" + (lang === state.lang ? " active" : "");
+          btn.textContent = lang;
+          btn.onclick = () => {
+            state.lang = lang;
+            sync_lang_fields();
+            render_lang_tabs();
+            render_options();
+            render_variants();
+            render_json();
+          };
+          host.appendChild(btn);
+        }
+        $("lang-hint").textContent = state.lang;
+        document
+          .querySelectorAll(".lang-hint")
+          .forEach((el) => (el.textContent = state.lang));
+      }
+
+      function sync_lang_fields() {
+        $("f-name").value = state.translations[state.lang].name;
+        $("f-desc").value = state.translations[state.lang].description;
+        $("f-material").value = state.material[state.lang];
+      }
+
+      function render_material_scope() {
+        const is_variant = state.material_scope === "VARIANT";
+        $("material-product-field").style.display = is_variant ? "none" : "";
+        $("material-variant-note").style.display = is_variant ? "" : "none";
+        document
+          .querySelectorAll("#material-scope .lang-tab")
+          .forEach((btn) =>
+            btn.classList.toggle(
+              "active",
+              btn.dataset.scope === state.material_scope,
+            ),
+          );
+      }
+
+      // ---------------- рендер: категории ----------------
+      function render_categories() {
+        const sel = $("f-category");
+        sel.innerHTML = "";
+        for (const cat of categories) {
+          const opt = document.createElement("option");
+          opt.value = cat.id;
+          opt.textContent = cat.name.RU;
+          sel.appendChild(opt);
+        }
+        sel.value = state.category_id;
+      }
+
+      // ---------------- рендер: параметры (оси) ----------------
+      function render_options() {
+        const host = $("options-list");
+        host.innerHTML = "";
+
+        state.options.forEach((option, index) => {
+          const block = document.createElement("div");
+          block.className = "option-block";
+
+          // выбор атрибута
+          const head = document.createElement("div");
+          head.className = "option-head";
+          head.innerHTML = '<span class="grip">⠿</span>';
+
+          const select = document.createElement("select");
+          const used = state.options
+            .filter((_, i) => i !== index)
+            .map((o) => o.attribute_id);
+          for (const attr of axis_attributes) {
+            if (used.includes(attr.id)) continue;
+            const opt = document.createElement("option");
+            opt.value = attr.id;
+            opt.textContent = name_of(attr);
+            select.appendChild(opt);
+          }
+          select.value = option.attribute_id;
+          select.onchange = () => {
+            option.attribute_id = select.value;
+            option.option_ids = [];
+            render_options();
+            render_json();
+          };
+          head.appendChild(select);
+
+          const remove = document.createElement("button");
+          remove.className = "icon-btn";
+          remove.title = "Удалить параметр";
+          remove.innerHTML =
+            '<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M8 8.75a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 8.75Zm4 0a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5a.75.75 0 0 1 .75-.75Z"/><path fill-rule="evenodd" d="M8.5 2.75A1.75 1.75 0 0 0 6.75 4.5v.5H4.25a.75.75 0 0 0 0 1.5h.34l.57 8.05A2 2 0 0 0 7.15 17h5.7a2 2 0 0 0 1.99-1.45l.57-8.05h.34a.75.75 0 0 0 0-1.5h-2.5v-.5a1.75 1.75 0 0 0-1.75-1.75h-3Zm3.25 2.25v-.5a.25.25 0 0 0-.25-.25h-3a.25.25 0 0 0-.25.25v.5h3.5Z" clip-rule="evenodd"/></svg>';
+          remove.onclick = () => {
+            state.options.splice(index, 1);
+            render_options();
+            render_add_button();
+            render_json();
+          };
+          head.appendChild(remove);
+          block.appendChild(head);
+
+          // опции-чипы
+          const attr = attr_by_id(option.attribute_id);
+          const label = document.createElement("div");
+          label.className = "chips-label";
+          label.textContent = "Опции";
+          block.appendChild(label);
+
+          const chips = document.createElement("div");
+          chips.className = "chips";
+          for (const o of attr.options) {
+            const chip = document.createElement("button");
+            chip.className = "chip";
+            chip.type = "button";
+            chip.textContent = name_of(o);
+            const on = option.option_ids.includes(o.id);
+            chip.setAttribute("aria-pressed", on ? "true" : "false");
+            chip.onclick = () => {
+              const pos = option.option_ids.indexOf(o.id);
+              if (pos === -1) option.option_ids.push(o.id);
+              else option.option_ids.splice(pos, 1);
+              render_options();
+              render_json();
+            };
+            chips.appendChild(chip);
+          }
+          block.appendChild(chips);
+          host.appendChild(block);
+        });
+
+        update_variant_count();
+      }
+
+      function render_add_button() {
+        $("btn-add-option").disabled =
+          state.options.length >= axis_attributes.length;
+      }
+
+      function next_unused_attribute() {
+        const used = state.options.map((o) => o.attribute_id);
+        return axis_attributes.find((a) => !used.includes(a.id));
+      }
+
+      // ---------------- превью вариантов ----------------
+      function active_axes() {
+        return state.options.filter((o) => o.option_ids.length > 0);
+      }
+
+      function computed_combos() {
+        const axes = active_axes();
+        if (axes.length === 0) return [];
+        const lists = axes.map((o) =>
+          o.option_ids.map((id) => ({
+            attribute_id: o.attribute_id,
+            option_id: id,
+          })),
+        );
+        return cartesian(lists);
+      }
+
+      function update_variant_count() {
+        $("variant-count").textContent = computed_combos().length;
+      }
+
+      function render_variants() {
+        const host = $("variants-preview");
+        host.innerHTML = "";
+        const combos = state.generated;
+
+        if (combos.length === 0) {
+          host.innerHTML =
+            '<div class="empty-note">Пока нет сгенерированных вариантов. Отметьте опции и нажмите «Сгенерировать варианты».</div>';
+          return;
+        }
+
+        const per_variant = state.material_scope === "VARIANT";
+        const price = state.price === "" ? "0" : state.price;
+        const table = document.createElement("table");
+        table.className = "variants";
+        const material_head = per_variant
+          ? "<th>Состав (" + state.lang + ")</th>"
+          : "";
+        table.innerHTML =
+          "<thead><tr><th>Вариант</th><th>Цена</th>" +
+          material_head +
+          "<th>Статус</th></tr></thead>";
+        const tbody = document.createElement("tbody");
+
+        const add_row = (key, label, is_base) => {
+          const tr = document.createElement("tr");
+          const badge = is_base
+            ? ' <span class="badge">по умолчанию</span>'
+            : "";
+          tr.innerHTML =
+            '<td><span class="variant-emoji">' +
+            state.emoji +
+            '</span><span class="variant-name">' +
+            label +
+            "</span>" +
+            badge +
+            "</td>" +
+            "<td>₸ " +
+            price +
+            "</td>";
+
+          if (per_variant) {
+            const td = document.createElement("td");
+            const input = document.createElement("input");
+            input.type = "text";
+            input.placeholder = is_base ? "хлопок" : "— затем PATCH";
+            if (!state.variant_material[key])
+              state.variant_material[key] = { RU: "", KZ: "", EN: "" };
+            input.value = state.variant_material[key][state.lang] || "";
+            input.style.padding = "6px 8px";
+            input.oninput = (e) => {
+              state.variant_material[key][state.lang] = e.target.value;
+              if (is_base) render_json();
+            };
+            td.appendChild(input);
+            tr.appendChild(td);
+          }
+
+          const status_td = document.createElement("td");
+          status_td.innerHTML = status_ru(state.status);
+          tr.appendChild(status_td);
+          tbody.appendChild(tr);
+        };
+
+        // базовый вариант (is_default в POST /products)
+        add_row("base", "Базовый", true);
+        for (const combo of combos)
+          add_row(combo_key(combo), combo_label(combo), false);
+
+        table.appendChild(tbody);
+        host.appendChild(table);
+
+        const note = document.createElement("div");
+        note.className = "hint";
+        note.style.marginTop = "10px";
+        note.textContent = per_variant
+          ? "Состав базового варианта уйдёт в POST /products. Остальным — PATCH /variants/:id после генерации (генерация вариантные характеристики не сеет)."
+          : "Цену каждого варианта можно изменить после создания (PATCH /variants/:id).";
+        host.appendChild(note);
+      }
+
+      function status_ru(s) {
+        const dot = {
+          ACTIVE: "#29845a",
+          UNAVAILABLE: "#b98900",
+          INACTIVE: "#8c9196",
+        }[s];
+        const label = {
+          ACTIVE: "Активен",
+          UNAVAILABLE: "Недоступен",
+          INACTIVE: "Скрыт",
+        }[s];
+        return (
+          '<span class="status-dot" style="background:' +
+          dot +
+          '"></span>' +
+          label
+        );
+      }
+
+      // ---------------- сборка тел запросов ----------------
+      function build_create_payload() {
+        const translations = LANGS.filter(
+          (l) => state.translations[l].name.trim() !== "",
+        ).map((l) => {
+          const t = { language: l, name: state.translations[l].name.trim() };
+          if (state.translations[l].description.trim() !== "")
+            t.description = state.translations[l].description.trim();
+          return t;
+        });
+
+        const attributes = [];
+        let sort = 0;
+        for (const option of state.options)
+          attributes.push({
+            attribute_id: option.attribute_id,
+            role: "AXIS",
+            sort_number: sort++,
+          });
+
+        const attribute_values = []; // значения уровня товара
+        const base_variant = {
+          price: to_number(state.price),
+          status: state.status,
+          is_default: true,
+        };
+        if (state.wait !== "") base_variant.wait = Number(state.wait);
+
+        // «состав» живёт либо на товаре (общая), либо на варианте (у каждого SKU)
+        if (state.material_scope === "PRODUCT") {
+          const t = material_translations(state.material);
+          if (t.length > 0) {
+            attributes.push({
+              attribute_id: material_attribute.id,
+              role: "PRODUCT",
+              sort_number: sort++,
+            });
+            attribute_values.push({
+              attribute_id: material_attribute.id,
+              value_type: "TEXT",
+              translations: t,
+            });
+          }
+        } else {
+          const t = material_translations(state.variant_material.base);
+          if (t.length > 0) {
+            attributes.push({
+              attribute_id: material_attribute.id,
+              role: "VARIANT",
+              sort_number: sort++,
+            });
+            base_variant.attribute_values = [
+              {
+                attribute_id: material_attribute.id,
+                value_type: "TEXT",
+                translations: t,
+              },
+            ];
+          }
+        }
+
+        const payload = {
+          category_id: state.category_id,
+          status: state.status,
+          media_type: "EMOJI",
+          emoji: state.emoji,
+          translations: translations,
+          variants: [base_variant],
+        };
+        if (state.time_limited) {
+          if (state.from) payload.available_from = time_to_minutes(state.from);
+          if (state.to) payload.available_to = time_to_minutes(state.to);
+        }
+        if (attributes.length > 0) payload.attributes = attributes;
+        if (attribute_values.length > 0)
+          payload.attribute_values = attribute_values;
+        return payload;
+      }
+
+      function build_generate_payload() {
+        const axes = active_axes().map((o) => ({
+          attribute_id: o.attribute_id,
+          option_ids: o.option_ids.slice(),
+        }));
+        return {
+          axes: axes,
+          base_price: to_number(state.price),
+          status: state.status,
+        };
+      }
+
+      function to_number(v) {
+        if (v === "" || v === null || v === undefined) return 0;
+        return Number(v);
+      }
+
+      // ---------------- JSON рендер с подсветкой ----------------
+      function syntax_highlight(json) {
+        return json
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(
+            /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+            (match) => {
+              let cls = "json-num";
+              if (/^"/.test(match))
+                cls = /:$/.test(match) ? "json-key" : "json-str";
+              else if (/true|false/.test(match)) cls = "json-bool";
+              else if (/null/.test(match)) cls = "json-null";
+              return '<span class="' + cls + '">' + match + "</span>";
+            },
+          );
+      }
+
+      function render_json() {
+        const is_create = state.active_json === "create";
+        const payload = is_create
+          ? build_create_payload()
+          : build_generate_payload();
+        $("json-meta").textContent = is_create
+          ? "POST /secret/products   —   Authorization: Bearer <access_token>"
+          : "POST /secret/products/{product_id}/variants/generate   —   вызывается после создания товара";
+        $("json-out").innerHTML = syntax_highlight(
+          JSON.stringify(payload, null, 2),
+        );
+      }
+
+      // ---------------- toast ----------------
+      let toast_timer;
+      function toast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toast_timer);
+        toast_timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      // ---------------- события ----------------
+      function bind() {
+        $("f-name").oninput = (e) => {
+          state.translations[state.lang].name = e.target.value;
+          render_json();
+        };
+        $("f-desc").oninput = (e) => {
+          state.translations[state.lang].description = e.target.value;
+          render_json();
+        };
+        $("f-material").oninput = (e) => {
+          state.material[state.lang] = e.target.value;
+          render_json();
+        };
+        $("f-emoji").oninput = (e) => {
+          state.emoji = e.target.value || "👕";
+          $("emoji-preview").textContent = state.emoji;
+          render_variants();
+          render_json();
+        };
+        $("f-price").oninput = (e) => {
+          state.price = e.target.value;
+          render_variants();
+          render_json();
+        };
+        $("f-wait").oninput = (e) => {
+          state.wait = e.target.value;
+          render_json();
+        };
+        $("f-status").onchange = (e) => {
+          state.status = e.target.value;
+          render_variants();
+          render_json();
+        };
+        $("f-category").onchange = (e) => {
+          state.category_id = e.target.value;
+          render_json();
+        };
+
+        $("f-time-limited").onchange = (e) => {
+          state.time_limited = e.target.checked;
+          $("time-row").style.display = e.target.checked ? "flex" : "none";
+          render_json();
+        };
+        $("f-from").oninput = (e) => {
+          state.from = e.target.value;
+          render_json();
+        };
+        $("f-to").oninput = (e) => {
+          state.to = e.target.value;
+          render_json();
+        };
+
+        document
+          .querySelectorAll("#material-scope .lang-tab")
+          .forEach((btn) => {
+            btn.onclick = () => {
+              state.material_scope = btn.dataset.scope;
+              render_material_scope();
+              render_variants();
+              render_json();
+            };
+          });
+
+        $("btn-add-option").onclick = () => {
+          const attr = next_unused_attribute();
+          if (!attr) return;
+          state.options.push({ attribute_id: attr.id, option_ids: [] });
+          render_options();
+          render_add_button();
+          render_json();
+        };
+
+        $("btn-generate").onclick = () => {
+          const combos = computed_combos();
+          if (combos.length === 0) {
+            toast("отметьте хотя бы одну опцию оси");
+            return;
+          }
+          state.generated = combos;
+          render_variants();
+          toast(
+            "сгенерировано вариантов: " + combos.length + " (плюс базовый)",
+          );
+        };
+
+        document.querySelectorAll(".json-tab").forEach((tab) => {
+          tab.onclick = () => {
+            state.active_json = tab.dataset.json;
+            document
+              .querySelectorAll(".json-tab")
+              .forEach((t) => t.classList.toggle("active", t === tab));
+            render_json();
+          };
+        });
+
+        $("btn-copy").onclick = async () => {
+          const payload =
+            state.active_json === "create"
+              ? build_create_payload()
+              : build_generate_payload();
+          try {
+            await navigator.clipboard.writeText(
+              JSON.stringify(payload, null, 2),
+            );
+            toast("JSON скопирован");
+          } catch {
+            toast("не удалось скопировать");
+          }
+        };
+
+        $("btn-save").onclick = () =>
+          toast("это макет — запрос не отправляется, смотрите JSON ниже");
+        $("btn-discard").onclick = () => toast("это макет — отменять нечего");
+      }
+
+      // ---------------- init ----------------
+      render_lang_tabs();
+      render_categories();
+      render_material_scope();
+      render_options();
+      render_add_button();
+      render_variants();
+      sync_lang_fields();
+      bind();
+      render_json();
+    </script>
+  </body>
+</html>

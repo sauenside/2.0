@@ -1,0 +1,46 @@
+model Product {
+  id             String    @id
+  category_id    String
+  status         Status    @default(ACTIVE)
+  media_type     MediaType @default(EMOJI)
+  picture        String?
+  emoji          String?
+  gallery        String[]
+  sort_number    Int       @default(0)
+  available_from Int?
+  available_to   Int?
+  created_at     DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime  @updatedAt @db.Timestamptz(6)
+
+  category Category @relation(fields: [category_id], references: [id])
+
+  translations     ProductTranslation[]
+  attributes       ProductAttribute[]
+  attribute_values ProductAttributeValue[]
+  variants         ProductVariant[]
+
+  product_notes            ProductNote[]
+  product_composites       ProductComposite[]
+  product_modifiers        ProductModifier[]
+  product_promotions       ProductPromotion[]
+  modifier_option_products ModifierOption[]   @relation("modifier_option_product")
+
+  recommendations ProductRecommendation[] @relation("product_recommends")
+  recommended     ProductRecommendation[] @relation("product_recommended")
+
+  @@index([category_id, status, sort_number])
+  @@map("product")
+}
+
+model ProductTranslation {
+  id          String   @id
+  product_id  String
+  language    Language
+  name        String
+  description String?
+
+  product Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@unique([product_id, language])
+  @@map("product_translation")
+}

@@ -1,0 +1,24 @@
+model ModifierOption {
+  id                String   @id
+  modifier_id       String
+  composite_id      String?
+  product_id        String?
+  variant_id        String?
+  quantity          Int      @default(1)
+  price             Decimal  @default(0) @db.Decimal(12, 2)
+  is_default_chosen Boolean  @default(false)
+  sort_number       Int      @default(0)
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime @updatedAt @db.Timestamptz(6)
+
+  modifier  Modifier        @relation(fields: [modifier_id], references: [id], onDelete: Cascade)
+  composite Composite?      @relation(fields: [composite_id], references: [id], onDelete: Cascade)
+  product   Product?        @relation("modifier_option_product", fields: [product_id], references: [id], onDelete: Cascade)
+  variant   ProductVariant? @relation("modifier_option_variant", fields: [variant_id], references: [id], onDelete: Cascade)
+
+  @@index([modifier_id, sort_number])
+  @@index([composite_id])
+  @@index([product_id])
+  @@index([variant_id])
+  @@map("modifier_option")
+}

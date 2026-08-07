@@ -1,0 +1,5 @@
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}

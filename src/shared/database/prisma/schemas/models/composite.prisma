@@ -1,0 +1,27 @@
+model Composite {
+  id          String   @id
+  emoji       String?
+  status      Status   @default(ACTIVE)
+  sort_number Int      @default(0)
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @updatedAt @db.Timestamptz(6)
+
+  translations       CompositeTranslation[]
+  product_composites ProductComposite[]
+  modifier_options   ModifierOption[]
+
+  @@map("composite")
+}
+
+model CompositeTranslation {
+  id           String   @id
+  composite_id String
+  language     Language
+  name         String
+  description  String?
+
+  composite Composite @relation(fields: [composite_id], references: [id], onDelete: Cascade)
+
+  @@unique([composite_id, language])
+  @@map("composite_translation")
+}

@@ -1,0 +1,30 @@
+model Post {
+  id           String    @id
+  type         PostType
+  picture      String?
+  gallery      String[]
+  status       Status    @default(ACTIVE)
+  published_at DateTime? @db.Timestamptz(6)
+  sort_number  Int       @default(0)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime  @updatedAt @db.Timestamptz(6)
+
+  translations PostTranslation[]
+
+  @@index([type, status])
+  @@index([published_at])
+  @@map("post")
+}
+
+model PostTranslation {
+  id       String   @id
+  post_id  String
+  language Language
+  title    String
+  content  String
+
+  post Post @relation(fields: [post_id], references: [id], onDelete: Cascade)
+
+  @@unique([post_id, language])
+  @@map("post_translation")
+}

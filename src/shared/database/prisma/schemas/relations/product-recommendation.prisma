@@ -1,0 +1,11 @@
+model ProductRecommendation {
+  product_id             String
+  recommended_product_id String
+
+  product             Product @relation("product_recommends", fields: [product_id], references: [id], onDelete: Cascade)
+  recommended_product Product @relation("product_recommended", fields: [recommended_product_id], references: [id], onDelete: Cascade)
+
+  @@id([product_id, recommended_product_id])
+  @@index([recommended_product_id])
+  @@map("product_recommendation")
+}
